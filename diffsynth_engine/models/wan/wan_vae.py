@@ -781,7 +781,7 @@ class WanVideoVAE(PreTrainedModel):
         patch_size=1,
         mean=None,
         std=None,
-        device: str = "cuda:0",
+        device: str = "xpu:0",
         dtype: torch.dtype = torch.float32,
     ):
         super().__init__()
@@ -865,7 +865,7 @@ class WanVideoVAE(PreTrainedModel):
         cls,
         state_dict: Dict[str, torch.Tensor],
         config: Dict[str, Any],
-        device: str = "cuda:0",
+        device: str = "xpu:0",
         dtype: torch.dtype = torch.float32,
     ) -> "WanVideoVAE":
         with no_init_weights():

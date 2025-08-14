@@ -73,7 +73,7 @@ class SelfAttention(nn.Module):
         num_heads: int,
         eps: float = 1e-6,
         attn_kwargs: Optional[Dict[str, Any]] = None,
-        device: str = "cuda:0",
+        device: str = "xpu:0",
         dtype: torch.dtype = torch.bfloat16,
     ):
         super().__init__()
@@ -111,7 +111,7 @@ class CrossAttention(nn.Module):
         eps: float = 1e-6,
         has_image_input: bool = False,
         attn_kwargs: Optional[Dict[str, Any]] = None,
-        device: str = "cuda:0",
+        device: str = "xpu:0",
         dtype: torch.dtype = torch.bfloat16,
     ):
         super().__init__()
@@ -162,7 +162,7 @@ class DiTBlock(nn.Module):
         ffn_dim: int,
         eps: float = 1e-6,
         attn_kwargs: Optional[Dict[str, Any]] = None,
-        device: str = "cuda:0",
+        device: str = "xpu:0",
         dtype: torch.dtype = torch.bfloat16,
     ):
         super().__init__()
@@ -202,7 +202,7 @@ class MLP(torch.nn.Module):
         in_dim,
         out_dim,
         flf_pos_emb: bool = False,
-        device: str = "cuda:0",
+        device: str = "xpu:0",
         dtype: torch.dtype = torch.bfloat16,
     ):
         super().__init__()
@@ -231,7 +231,7 @@ class Head(nn.Module):
         out_dim: int,
         patch_size: Tuple[int, int, int],
         eps: float,
-        device: str = "cuda:0",
+        device: str = "xpu:0",
         dtype: torch.dtype = torch.bfloat16,
     ):
         super().__init__()
@@ -273,7 +273,7 @@ class WanDiT(PreTrainedModel):
         fuse_image_latents: bool = False,
         flf_pos_emb: bool = False,
         attn_kwargs: Optional[Dict[str, Any]] = None,
-        device: str = "cuda:0",
+        device: str = "xpu:0",
         dtype: torch.dtype = torch.bfloat16,
     ):
         super().__init__()
@@ -350,6 +350,13 @@ class WanDiT(PreTrainedModel):
             cfg_parallel((x, context, timestep, clip_feature, y), use_cfg=use_cfg),
         ):
             t = self.time_embedding(sinusoidal_embedding_1d(self.freq_dim, timestep))  # (s, d)
+            # from diffsynth_engine.utils.parallel import get_sp_world_size, get_sp_rank
+            # cur_sp_world_size = get_sp_world_size()
+            # if cur_sp_world_size > 1:
+            #     t_chunks = torch.chunk(t, cur_sp_world_size, dim=1)
+            #     t_chunks = [torch.nn.functional.pad(chunk, (0, 0, 0, t_chunks[0].shape[1]-chunk.shape[1]), value=0) for chunk in t_chunks]
+            #     t = t_chunks[get_sp_rank()]
+                
             t_mod = self.time_projection(t).unflatten(1, (6, self.dim))  # (s, 6, d)
             context = self.text_embedding(context)
             if self.has_vae_feature:
@@ -404,7 +411,7 @@ class WanDiT(PreTrainedModel):
         cls,
         state_dict: Dict[str, torch.Tensor],
         config: Dict[str, Any],
-        device: str = "cuda:0",
+        device: str = "xpu:0",
         dtype: torch.dtype = torch.bfloat16,
         attn_kwargs: Optional[Dict[str, Any]] = None,
         assign: bool = True,

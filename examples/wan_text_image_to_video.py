@@ -5,21 +5,30 @@ from diffsynth_engine.pipelines import WanVideoPipeline
 from diffsynth_engine.utils.download import fetch_model
 from diffsynth_engine.utils.video import save_video
 
+import intel_extension_for_pytorch
+import oneccl_bindings_for_pytorch
+
+model_dir = "/llm/models/Wan2.2-TI2V-5B/"
+model_files = [
+    "diffusion_pytorch_model-00001-of-00003.safetensors",
+    "diffusion_pytorch_model-00002-of-00003.safetensors",
+    "diffusion_pytorch_model-00003-of-00003.safetensors",
+]
+model_path_list = [model_dir + file for file in model_files]
 
 if __name__ == "__main__":
     config = WanPipelineConfig.basic_config(
-        model_path=fetch_model(
-            "Wan-AI/Wan2.2-TI2V-5B",
-            revision="bf16",
-            path=[
-                "diffusion_pytorch_model-00001-of-00003-bf16.safetensors",
-                "diffusion_pytorch_model-00002-of-00003-bf16.safetensors",
-                "diffusion_pytorch_model-00003-of-00003-bf16.safetensors",
-            ],
-        ),
-        parallelism=4,
+        model_path=model_path_list,
+        parallelism=2,
         offload_mode="cpu_offload",
     )
+    # config.t5_path = "/llm/models/Wan2.2-TI2V-5B/models_t5_umt5-xxl-enc-bf16.pth"
+    # config.vae_path = "/llm/models/Wan2.2-TI2V-5B/Wan2.2_VAE.pth"
+
+    config.t5_path = "/llm/workspace/safetensors-converter/wan2.2-t5/models_t5_umt5-xxl-enc-bf16.safetensors"
+    config.vae_path = "/llm/workspace/safetensors-converter/wan2.2-vae/Wan2.2_VAE.safetensors"
+
+
     pipe = WanVideoPipeline.from_pretrained(config)
 
     image = Image.open("input/wan_i2v_input.jpg").convert("RGB")

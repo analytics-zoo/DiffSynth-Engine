@@ -33,7 +33,7 @@ def _relative_position_bucket(relative_position, bidirectional=True, num_buckets
 
 class RelativePositionEmbedding(nn.Module):
     def __init__(
-        self, num_buckets, max_distance, num_heads, device: str = "cuda:0", dtype: torch.dtype = torch.float16
+        self, num_buckets, max_distance, num_heads, device: str = "xpu:0", dtype: torch.dtype = torch.float16
     ):
         super().__init__()
         self.num_buckets = num_buckets

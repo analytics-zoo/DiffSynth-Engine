@@ -14,7 +14,7 @@ class BaseConfig:
     vae_tiled: bool = False
     vae_tile_size: int | Tuple[int, int] = 256
     vae_tile_stride: int | Tuple[int, int] = 256
-    device: str = "cuda"
+    device: str = "xpu"
     offload_mode: Optional[str] = None
     offload_to_disk: bool = False
 
@@ -61,7 +61,7 @@ class SDPipelineConfig(BaseConfig):
     def basic_config(
         cls,
         model_path: str | os.PathLike | List[str | os.PathLike],
-        device: str = "cuda",
+        device: str = "xpu",
         offload_mode: Optional[str] = None,
         offload_to_disk: bool = False,
     ) -> "SDPipelineConfig":
@@ -88,7 +88,7 @@ class SDXLPipelineConfig(BaseConfig):
     def basic_config(
         cls,
         model_path: str | os.PathLike | List[str | os.PathLike],
-        device: str = "cuda",
+        device: str = "xpu",
         offload_mode: Optional[str] = None,
         offload_to_disk: bool = False,
     ) -> "SDXLPipelineConfig":
@@ -118,7 +118,7 @@ class FluxPipelineConfig(AttentionConfig, OptimizationConfig, ParallelConfig, Ba
     def basic_config(
         cls,
         model_path: str | os.PathLike | List[str | os.PathLike],
-        device: str = "cuda",
+        device: str = "xpu",
         parallelism: int = 1,
         offload_mode: Optional[str] = None,
         offload_to_disk: bool = False,
@@ -164,7 +164,7 @@ class WanPipelineConfig(AttentionConfig, OptimizationConfig, ParallelConfig, Bas
         cls,
         model_path: str | os.PathLike | List[str | os.PathLike],
         image_encoder_path: Optional[str | os.PathLike | List[str | os.PathLike]] = None,
-        device: str = "cuda",
+        device: str = "xpu",
         parallelism: int = 1,
         offload_mode: Optional[str] = None,
         offload_to_disk: bool = False,
@@ -202,7 +202,7 @@ class QwenImagePipelineConfig(AttentionConfig, OptimizationConfig, ParallelConfi
         model_path: str | os.PathLike | List[str | os.PathLike],
         encoder_path: Optional[str | os.PathLike | List[str | os.PathLike]] = None,
         vae_path: Optional[str | os.PathLike | List[str | os.PathLike]] = None,
-        device: str = "cuda",
+        device: str = "xpu",
         parallelism: int = 1,
         offload_mode: Optional[str] = None,
         offload_to_disk: bool = False,

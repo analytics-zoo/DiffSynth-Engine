@@ -3,7 +3,7 @@ import torch.nn as nn
 from typing import Dict
 import platform
 
-def enable_sequential_cpu_offload(module: nn.Module, device: str = "cuda"):
+def enable_sequential_cpu_offload(module: nn.Module, device: str = "xpu"):
     module = module.to("cpu")
     if len(list(module.children())) == 0:
         if len(list(module.parameters())) > 0 or len(list(module.buffers())) > 0:
@@ -17,7 +17,7 @@ def enable_sequential_cpu_offload(module: nn.Module, device: str = "cuda"):
         enable_sequential_cpu_offload(submodule, device)
 
 
-def add_cpu_offload_hook(module: nn.Module, device: str = "cuda", recurse: bool = True):
+def add_cpu_offload_hook(module: nn.Module, device: str = "xpu", recurse: bool = True):
     def _forward_pre_hook(module: nn.Module, input_):
         offload_param_dict = getattr(module, "_offload_param_dict", {})
         if len(offload_param_dict) > 0:

@@ -232,23 +232,25 @@ def _worker_loop(
     tp_degree: int,
     use_fsdp: bool,
     master_port: int = 29500,
-    device: str = "cuda",
+    device: str = "xpu",
 ):
     """
     https://pytorch.org/docs/stable/multiprocessing.html#sharing-cuda-tensors
     """
+    print("entered _worker_loop")
     try:
         os.environ["RANK"] = str(rank)
         os.environ["WORLD_SIZE"] = str(world_size)
+        os.environ["LOCAL_RANK"] = str(rank)
         os.environ["MASTER_ADDR"] = "localhost"
         os.environ["MASTER_PORT"] = str(master_port)
-        torch.cuda.set_device(rank)
+        torch.xpu.set_device(rank)
 
         timeout = timedelta(seconds=NCCL_TIMEOUT_SEC)
         dist.init_process_group(
-            backend="nccl",
+            backend="ccl",
             init_method="env://",
-            timeout=timeout,
+            # timeout=timeout,
             world_size=world_size,
             rank=rank,
         )
@@ -314,8 +316,8 @@ def _worker_loop(
             queue_out.put(err)  # any exception caught in the worker will be raised to the main process
     finally:
         del module
-        torch.cuda.synchronize()
-        torch.cuda.empty_cache()
+        torch.xpu.synchronize()
+        torch.xpu.empty_cache()
         dist.destroy_process_group()
 
 
@@ -329,12 +331,12 @@ class ParallelWrapper:
         tp_degree: int,
         use_fsdp: bool = False,
         master_port: int = 29500,
-        device: str = "cuda",
+        device: str = "xpu",
     ):
         current_method = mp.get_start_method(allow_none=True)
         if current_method is None or current_method != "spawn":
             try:
-                mp.set_start_method("spawn")
+                mp.set_start_method("spawn", force=True)
             except RuntimeError as e:
                 raise RuntimeError("Failed to set start method to spawn:", e)
         super().__init__()

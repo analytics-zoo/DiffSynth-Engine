@@ -245,7 +245,7 @@ class WanTextEncoder(PreTrainedModel):
         num_buckets=32,
         shared_pos=False,
         dropout=0.0,
-        device: str = "cuda:0",
+        device: str = "xpu:0",
         dtype: torch.dtype = torch.bfloat16,
     ):
         super().__init__()

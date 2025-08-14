@@ -15,7 +15,7 @@ logger = logging.get_logger(__name__)
 
 class T5FeedForward(nn.Module):
     # T5DenseGatedActDense
-    def __init__(self, d_model, d_ff, dropout_rate, device: str = "cuda:0", dtype: torch.dtype = torch.float16):
+    def __init__(self, d_model, d_ff, dropout_rate, device: str = "xpu:0", dtype: torch.dtype = torch.float16):
         super().__init__()
         self.wi_0 = nn.Linear(d_model, d_ff, bias=False, device=device, dtype=dtype)
         self.wi_1 = nn.Linear(d_model, d_ff, bias=False, device=device, dtype=dtype)
@@ -40,7 +40,7 @@ class T5EncoderLayer(nn.Module):
         d_ff: int,
         eps: float,
         dropout_rate: float = 0.0,
-        device: str = "cuda:0",
+        device: str = "xpu:0",
         dtype: torch.dtype = torch.float16,
     ):
         super().__init__()
@@ -155,7 +155,7 @@ class T5EncoderModel(PreTrainedModel):
         relative_attention_max_distance: int = 128,
         dropout_rate: float = 0.0,
         eps: float = 1e-6,
-        device: str = "cuda:0",
+        device: str = "xpu:0",
         dtype: torch.dtype = torch.float16,
     ):
         super().__init__()

@@ -70,7 +70,7 @@ class BasicTransformerBlock(nn.Module):
 
 class DownSampler(nn.Module):
     def __init__(
-        self, channels, padding=1, extra_padding=False, device: str = "cuda:0", dtype: torch.dtype = torch.float16
+        self, channels, padding=1, extra_padding=False, device: str = "xpu:0", dtype: torch.dtype = torch.float16
     ):
         super().__init__()
         self.conv = nn.Conv2d(channels, channels, 3, stride=2, padding=padding, device=device, dtype=dtype)
@@ -102,7 +102,7 @@ class ResnetBlock(nn.Module):
         temb_channels=None,
         groups=32,
         eps=1e-5,
-        device: str = "cuda:0",
+        device: str = "xpu:0",
         dtype: torch.dtype = torch.float16,
     ):
         super().__init__()
@@ -156,7 +156,7 @@ class AttentionBlock(nn.Module):
         norm_num_groups=32,
         eps=1e-5,
         need_proj_out=True,
-        device: str = "cuda:0",
+        device: str = "xpu:0",
         dtype: torch.dtype = torch.float16,
     ):
         super().__init__()

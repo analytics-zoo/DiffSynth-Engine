@@ -68,7 +68,7 @@ class VAEAttentionBlock(nn.Module):
         norm_num_groups=32,
         eps=1e-5,
         attn_impl: str = "auto",
-        device: str = "cuda:0",
+        device: str = "xpu:0",
         dtype: torch.dtype = torch.float32,
     ):
         super().__init__()
@@ -122,7 +122,7 @@ class VAEDecoder(PreTrainedModel):
         shift_factor: float = 0,
         use_post_quant_conv: bool = True,
         attn_impl: str = "auto",
-        device: str = "cuda:0",
+        device: str = "xpu:0",
         dtype: torch.dtype = torch.float32,
     ):
         super().__init__()
@@ -238,7 +238,7 @@ class VAEEncoder(PreTrainedModel):
         shift_factor: float = 0,
         use_quant_conv: bool = True,
         attn_impl: str = "auto",
-        device: str = "cuda:0",
+        device: str = "xpu:0",
         dtype: torch.dtype = torch.float32,
     ):
         super().__init__()
@@ -351,7 +351,7 @@ class VAE(PreTrainedModel):
         use_quant_conv: bool = True,
         use_post_quant_conv: bool = True,
         attn_impl: str = "auto",
-        device: str = "cuda:0",
+        device: str = "xpu:0",
         dtype: torch.dtype = torch.float32,
     ):
         super().__init__()

@@ -17,4 +17,6 @@ def empty_cache():
         torch.cuda.empty_cache()
     if torch.mps.is_available():
         torch.mps.empty_cache()
+    if torch.xpu.is_available():
+        torch.xpu.empty_cache()
     gc.collect()

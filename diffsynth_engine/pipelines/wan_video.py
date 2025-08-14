@@ -493,9 +493,11 @@ class WanVideoPipeline(BasePipeline):
 
         logger.info(f"loading t5 state dict from {config.t5_path} ...")
         t5_state_dict = cls.load_model_checkpoint(config.t5_path, device="cpu", dtype=config.t5_dtype)
+        # t5_state_dict = cls.from_state_dict(torch.load(config.t5_path, map_location='cpu'))
 
         logger.info(f"loading vae state dict from {config.vae_path} ...")
         vae_state_dict = cls.load_model_checkpoint(config.vae_path, device="cpu", dtype=config.vae_dtype)
+        # vae_state_dict = cls.from_state_dict(torch.load(config.vae_path, map_location='cpu'))
 
         # determine wan vae type by model params
         vae_type = "wan2.1-vae"
@@ -582,7 +584,7 @@ class WanVideoPipeline(BasePipeline):
                 sp_ring_degree=config.sp_ring_degree,
                 tp_degree=config.tp_degree,
                 use_fsdp=config.use_fsdp,
-                device="cuda",
+                device="xpu",
             )
         if config.use_torch_compile:
             pipe.compile()

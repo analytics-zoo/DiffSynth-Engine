@@ -146,7 +146,7 @@ class SiglipImageEncoderConverter(StateDictConverter):
 class SiglipImageEncoder(PreTrainedModel):
     converter = SiglipImageEncoderConverter()
 
-    def __init__(self, use_head: bool = True, device: str = "cuda:0", dtype: torch.dtype = torch.bfloat16) -> None:
+    def __init__(self, use_head: bool = True, device: str = "xpu:0", dtype: torch.dtype = torch.bfloat16) -> None:
         super().__init__()
         self.image_encoder = SiglipVisionTransformer(device=device, dtype=dtype, use_head=use_head)
 

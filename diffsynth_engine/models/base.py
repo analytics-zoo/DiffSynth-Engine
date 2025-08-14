@@ -24,7 +24,7 @@ class PreTrainedModel(nn.Module):
     def from_pretrained(
         cls,
         pretrained_model_path: Union[str, os.PathLike],
-        device: str = "cuda:0",
+        device: str = "xpu:0",
         dtype: torch.dtype = torch.bfloat16,
         **kwargs,
     ):

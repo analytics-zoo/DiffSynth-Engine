@@ -12,7 +12,7 @@ class CLIPEncoderLayer(nn.Module):
         num_heads=12,
         head_dim=64,
         use_quick_gelu=True,
-        device: str = "cuda:0",
+        device: str = "xpu:0",
         dtype: torch.dtype = torch.float16,
     ):
         super().__init__()

@@ -192,7 +192,7 @@ class Attention(nn.Module):
         bias_out=False,
         scale=None,
         attn_impl: Optional[str] = None,
-        device: str = "cuda:0",
+        device: str = "xpu:0",
         dtype: torch.dtype = torch.float16,
     ):
         super().__init__()

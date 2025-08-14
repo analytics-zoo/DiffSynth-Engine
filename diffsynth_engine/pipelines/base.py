@@ -29,7 +29,7 @@ class BasePipeline:
         vae_tiled: bool = False,
         vae_tile_size: int | Tuple[int, int] = -1,
         vae_tile_stride: int | Tuple[int, int] = -1,
-        device="cuda",
+        device="xpu",
         dtype=torch.float16,
     ):
         super().__init__()

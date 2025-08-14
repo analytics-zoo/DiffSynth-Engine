@@ -8,7 +8,7 @@ def modulate(x: torch.Tensor, shift: torch.Tensor, scale: torch.Tensor):
 
 
 class AdaLayerNorm(nn.Module):
-    def __init__(self, dim: int, eps: float = 1e-6, device: str = "cuda:0", dtype: torch.dtype = torch.float16):
+    def __init__(self, dim: int, eps: float = 1e-6, device: str = "xpu:0", dtype: torch.dtype = torch.float16):
         super().__init__()
         self.linear = nn.Linear(dim, dim * 2, device=device, dtype=dtype)
         self.norm = nn.LayerNorm(dim, elementwise_affine=False, eps=1e-6, device=device, dtype=dtype)
@@ -65,7 +65,7 @@ class RMSNorm(nn.Module):
         dim,
         eps=1e-5,
         elementwise_affine=True,
-        device: str = "cuda:0",
+        device: str = "xpu:0",
         dtype: torch.dtype = torch.bfloat16,
     ):
         super().__init__()
@@ -107,7 +107,7 @@ class ApproximateGELU(nn.Module):
     """
 
     def __init__(
-        self, dim_in: int, dim_out: int, bias: bool = True, device: str = "cuda:0", dtype: torch.dtype = torch.float16
+        self, dim_in: int, dim_out: int, bias: bool = True, device: str = "xpu:0", dtype: torch.dtype = torch.float16
     ):
         super().__init__()
         self.proj = nn.Linear(dim_in, dim_out, bias=bias, device=device, dtype=dtype)
